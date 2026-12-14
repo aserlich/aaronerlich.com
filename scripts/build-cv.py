@@ -174,9 +174,25 @@ def t(node, dotted: str, lang: str = ACTIVE_LANG) -> str:
     return str(cur)
 
 
+ET_AL_MARKERS = {"others", "et al"}
+
+
+def is_et_al_marker(a: dict) -> bool:
+    """A creator named "others" (single-field in Zotero, exported as
+    {"literal": "others"}) marks a truncated author list, the BibTeX "and
+    others" convention. Used for large-team papers whose Zotero record keeps
+    only the byline authors."""
+    name = (a.get("literal") or a.get("family") or "").strip().lower().rstrip(".")
+    return not (a.get("given") or "").strip() and name in ET_AL_MARKERS
+
+
 def fmt_authors(author_list, drop_last_name="erlich") -> str:
     names = []
+    et_al = False
     for a in author_list or []:
+        if is_et_al_marker(a):
+            et_al = True
+            continue
         fam = (a.get("family") or "").strip()
         giv = (a.get("given") or "").strip()
         # Zotero sometimes stores a name in ONE field ("Erlich, Aaron") instead
@@ -192,6 +208,9 @@ def fmt_authors(author_list, drop_last_name="erlich") -> str:
             names.append(fam)
     if not names:
         return ""
+    if et_al:
+        # "A et al." / "A, B, C, et al." (Chicago 14.76; no Oxford "and")
+        return f"{names[0]} et al." if len(names) == 1 else ", ".join(names) + ", et al."
     if len(names) == 1:
         return names[0]
     if len(names) == 2:
@@ -283,7 +302,7 @@ def detect_annotation(ann: str):
 # ---------- publication renderer ----------
 
 def render_publication(item: dict, citekey: str, annotations: list, label_with: str,
-                        status: str = "") -> str:
+                        status: str = "", author_count: int | None = None) -> str:
     title = item.get("title") or "(untitled)"
     venue = item.get("container-title") or item.get("collection-title") or ""
     volume = item.get("volume") or ""
@@ -323,10 +342,18 @@ def render_publication(item: dict, citekey: str, annotations: list, label_with: 
     if pages:
         parts.append(f' <span class="cv-pub-pages">{html_escape(pages)}</span>.')
     if coauthors_str:
+        # Large-team papers: the total author count, from the proposal entry's
+        # `author_count` (Zotero keeps only the byline). `data-i18n-n` fills
+        # the {n} in labels.n_authors when the language toggle swaps text.
+        count_html = ""
+        if author_count:
+            n = int(author_count)
+            count_html = (f'; <span data-i18n="labels.n_authors" data-i18n-n="{n}">'
+                          f'{n} authors</span>')
         parts.append(
             f' <span class="cv-pub-coauthors">'
             f'(<span data-i18n="labels.with">{html_escape(label_with)}</span> '
-            f'{html_escape(coauthors_str)})</span>'
+            f'{html_escape(coauthors_str)}{count_html})</span>'
         )
 
     if annotations:
@@ -483,7 +510,8 @@ def render_publications_section(cv: dict, proposal: dict, by_citekey: dict, labe
         anns = entry.get("latex_annotations") or []
         status = entry.get("latex_status") or ""
         if ck and ck != "SKIP" and ck in by_citekey:
-            out.append(render_publication(by_citekey[ck], ck, anns, label_with, status=status))
+            out.append(render_publication(by_citekey[ck], ck, anns, label_with, status=status,
+                                          author_count=entry.get("author_count")))
         else:
             # Fall back to LaTeX title + optional latex_url for a link
             title = entry.get("latex_title") or "(untitled)"
@@ -974,11 +1002,28 @@ def main():
     if not (REPO / pdf_url_active).is_file():
         print(f"  ! {pdf_url_active} is missing — the download button will 404 "
               f"until the PDF is exported from Overleaf into files/")
+    # The short CV and the professional résumé (scripts/build-resume.py). Their
+    # paths come from the public variants in _data/resume.yml, so renaming an
+    # output there moves the button with it. Private variants live elsewhere and
+    # are never linked.
+    short_docs = []
+    resume_spec = yaml.safe_load((REPO / "_data" / "resume.yml").read_text(encoding="utf-8")) or {}
+    for variant, label_key in (("short_cv", "download_short_cv"), ("professional", "download_resume")):
+        out = ((resume_spec.get("variants") or {}).get(variant) or {}).get("output")
+        if not out:
+            continue
+        if not (REPO / out).is_file():
+            print(f"  ! {out} is missing — run scripts/build-resume.py")
+        short_docs.append(
+            f'<a href="{html_escape(out)}" class="btn btn-outline-primary" '
+            f'data-i18n="labels.{label_key}">{html_escape(cv["labels"][label_key]["en"])}</a> '
+        )
     body_parts.append(
         f'<div class="cv-toolbar">'
         f'<a href="{html_escape(pdf_url_active)}" class="btn btn-primary" '
-        f'data-i18n="labels.download_pdf">{html_escape(download_label)}</a> &nbsp; '
-        f'<em><span data-i18n="meta.last_updated">{html_escape(last_updated)}</span></em>'
+        f'data-i18n="labels.download_pdf">{html_escape(download_label)}</a> '
+        + "".join(short_docs) +
+        f'&nbsp; <em><span data-i18n="meta.last_updated">{html_escape(last_updated)}</span></em>'
         f'</div>'
     )
     body_parts.append(render_contact(cv))

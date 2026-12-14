@@ -29,6 +29,10 @@ python3 scripts/build-i18n.py
 
 # Render a single page
 quarto render cv.qmd     # or index.qmd, lab.qmd
+# ⚠ On a machine without the `shinylive` R package, a project-wide `quarto render`
+# clears docs/ and then dies on citation-arcs (see the note in _quarto.yml).
+# Render page by page there; `git checkout -- docs/` recovers if it happens.
+# Single-page renders do not re-copy files/*.pdf, styles.css or _data/*.json into docs/.
 
 # Full render + local preview
 quarto preview
@@ -140,6 +144,7 @@ Mirrors the original LaTeX CV layout:
 - **Dash bullets (em-dash marker)**: book-reviews, blogs, working papers, in-prep, on-hold, professional evaluations — use `.cv-pub-list.cv-pub-list--dash`.
 - **Collapsible sections (HTML only, closed by default)**: everything after Testimony (presentations, teaching, mentorship, professional experience, skills, field research, professional service, other service, career interruptions). Career Interruptions (parental leave) is deliberately last, not on the appointment line. Wrapped in `<details class="cv-section-collapse">`. The PDF render shows them all — `<details>` is browser-only.
 - **Title coloring**: maroon (`#6b1b1b`) **only** on `<a class="cv-pub-title">` — plain-text titles use `.cv-pub-title-plain` (no link styling).
+- **Large-team papers (et al.)**: Zotero keeps only the byline authors plus Aaron, then a single-field creator `others` (exported as `{"literal": "others"}`, the BibTeX "and others" convention). All three author formatters (`build-cv.py`, `build-cv-latex.py` and so the résumé, `_pubs.py`) render that as "A, B, C, et al." with no Oxford "and". The total goes in the proposal entry as `author_count: N`, shown as "; N authors" via `labels.n_authors` (the `{n}` is filled from `data-i18n-n` by the toggle). Example: the RRR working paper (487 authors).
 - **Annotation lines under publications**: `<ul class="cv-pub-notes">` with `<li class="cv-pub-award">` or `<li class="cv-pub-media">`. Built by the renderer from `latex_annotations` in the proposal file, which itself comes from the `tex.cv-*` lines in Zotero's `extra` field.
 
 ## The PDF CV (Download button)

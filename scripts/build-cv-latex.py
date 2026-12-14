@@ -127,9 +127,16 @@ def normalize_doi(doi: str) -> str:
 
 
 def fmt_authors_latex(author_list, drop_last_name="erlich") -> str:
-    """Drop Aaron, "Name1, Name2, and Name3" Oxford-comma style."""
+    """Drop Aaron, "Name1, Name2, and Name3" Oxford-comma style. A final
+    creator named "others" (Zotero single-field, the BibTeX "and others"
+    convention) truncates the list: "Name1, Name2, et al." """
     names = []
+    et_al = False
     for a in author_list or []:
+        marker = (a.get("literal") or a.get("family") or "").strip().lower().rstrip(".")
+        if not (a.get("given") or "").strip() and marker in ("others", "et al"):
+            et_al = True
+            continue
         fam = (a.get("family") or "").strip()
         giv = (a.get("given") or "").strip()
         # Zotero sometimes stores a name in ONE field ("Erlich, Aaron") instead
@@ -145,6 +152,8 @@ def fmt_authors_latex(author_list, drop_last_name="erlich") -> str:
             names.append(fam)
     if not names:
         return ""
+    if et_al:
+        return f"{names[0]} et al." if len(names) == 1 else ", ".join(names) + ", et al."
     if len(names) == 1:
         return names[0]
     if len(names) == 2:
@@ -260,7 +269,7 @@ def format_annotation_latex(ann: str) -> str:
 # ---------- publication row renderer ----------
 
 def render_publication_latex(item: dict, annotations: list | None,
-                              status: str = "") -> str:
+                              status: str = "", author_count: int | None = None) -> str:
     """Emit one \\item block for a Zotero publication entry, matching the
     cv_source.tex style: linked title, year, italic venue, vol(issue) pages,
     (with Coauthors), optional annotation trailers. When `status` is given
@@ -298,7 +307,10 @@ def render_publication_latex(item: dict, annotations: list | None,
     if pages:
         parts.append(f" {tex_escape(pages)}.")
     if coauthors_str:
-        parts.append(f" (with {tex_escape(coauthors_str)})")
+        # Large-team papers: total author count from the proposal entry's
+        # `author_count` (Zotero keeps only the byline), as on the web CV.
+        count = f"; {int(author_count)} authors" if author_count else ""
+        parts.append(f" (with {tex_escape(coauthors_str)}{count})")
 
     body = "".join(parts)
 
@@ -396,7 +408,8 @@ def render_zotero_section(proposal: dict, by_citekey: dict,
         anns = entry.get("latex_annotations") or []
         status = entry.get("latex_status") or ""
         if ck and ck != "SKIP" and ck in by_citekey:
-            out.append(render_publication_latex(by_citekey[ck], anns, status=status))
+            out.append(render_publication_latex(by_citekey[ck], anns, status=status,
+                                                author_count=entry.get("author_count")))
         else:
             out.append(render_stub_latex(entry))
             if ck and ck != "SKIP" and ck not in by_citekey:

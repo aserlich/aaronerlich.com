@@ -1,7 +1,7 @@
 meta:
   name: Aaron S. Erlich
   last_updated:
-    en: Last updated October 13, 2026
+    en: Last updated December 14, 2026
     fr: Dernière mise à jour le 10 février 2026
     es: 'Última actualización: 10 de febrero de 2026'
     ru: 'Последнее обновление: 10 февраля 2026 г.'
@@ -105,7 +105,7 @@ affiliations:
     uk: Науковий співробітник факультету
     ka: ფაკულტეტის კვლევითი აფილირებული
     de: Forschungsbeauftragter der Fakultät
-  org: Center for Social Media and Politics (CsMaP), NYU
+  org: Center for Social Media, AI, and Politics (CSMaP), NYU
   url: https://csmapnyu.org/
   dates: 2023–
 - role:
@@ -591,6 +591,7 @@ professional_evaluations:
     uk: USAID Armenia Integrity Project
     ka: USAID Armenia Integrity Project
     de: USAID Armenia Integrity Project
+  year: 2024
 - title:
     en: Workplace, Labor Rights and Outcomes
     fr: Milieu de travail, droits des travailleurs et résultats
@@ -1051,13 +1052,30 @@ section_headers:
     de: Internationaler Wahlbeobachter
 labels:
   download_pdf:
-    en: Download PDF
-    fr: Télécharger le PDF
-    es: Descargar PDF
-    ru: Скачать PDF
-    uk: Завантажити PDF
-    ka: PDF-ის გადმოწერა
-    de: PDF herunterladen
+    en: Full CV (PDF)
+    fr: CV complet (PDF)
+    es: CV completo (PDF)
+    ru: Полное CV (PDF)
+    uk: Повне CV (PDF)
+    ka: სრული CV (PDF)
+    de: Vollständiger Lebenslauf (PDF)
+  # The two short documents built by scripts/build-resume.py from _data/resume.yml.
+  download_short_cv:
+    en: Short CV (2 pp.)
+    fr: CV abrégé (2 p.)
+    es: CV abreviado (2 págs.)
+    ru: Краткое CV (2 с.)
+    uk: Коротке CV (2 с.)
+    ka: მოკლე CV (2 გვ.)
+    de: Kurzlebenslauf (2 S.)
+  download_resume:
+    en: Professional résumé (2 pp.)
+    fr: CV professionnel (2 p.)
+    es: Currículum profesional (2 págs.)
+    ru: Профессиональное резюме (2 с.)
+    uk: Професійне резюме (2 с.)
+    ka: პროფესიული რეზიუმე (2 გვ.)
+    de: Beruflicher Lebenslauf (2 S.)
   google_scholar:
     en: Google Scholar
     fr: Google Scholar
@@ -1082,6 +1100,16 @@ labels:
     uk: з
     ka: -თან ერთად
     de: mit
+  # Total author count for large-team papers; {n} is filled from data-i18n-n.
+  # ru/uk/ka use forms that do not change with the number (hand-written).
+  n_authors:
+    en: '{n} authors'
+    fr: '{n} auteurs'
+    es: '{n} autores'
+    ru: 'авторов: {n}'
+    uk: 'авторів: {n}'
+    ka: '{n} ავტორი'
+    de: '{n} Autoren'
   award_winner:
     en: Winner
     fr: Lauréat
@@ -1285,6 +1313,9 @@ mentorship:
   - year: TBD
     name: Gavriil Fakih
     roles: Supervisor
+  - year: TBD
+    name: Kassandra Gervasi
+    roles: Supervisor
   undergraduate:
   - year: 2017
     name: Aidan McLaughlin
@@ -1401,7 +1432,7 @@ professional_experience:
   role: Consultant
   dates: 2010-2024
   bullets:
-  - Provided strategic design and implementation consultancy for over one million dollars of applied political
+  - Provided strategic design and implementation consultancy for several million dollars of applied political
     public opinion and focus group work. Wrote analytic reports.
 - employer: National Democratic Institute of International Affairs (NDI)
   role: Senior Program Officer, Research and Data Analysis
@@ -1660,11 +1691,21 @@ career_interruptions:
 in_prep:
 - title: 'Face-to-face: Average Dosage Response Functions for Measuring Survey Response Pattern Variation'
   year: null
+  coauthors:
+  - Lawrence Plastina
 - title: 'Civic Engagement in Rebuilding Ukraine: Observational and Experimental Evidence'
   year: null
-on_hold:
-- title: Machine Learning Kenyan Elections
+  coauthors:
+  - Dietlind Stolle
+  - Rafael Campos-Gottardo
+- title: "Clones: A Sponsor's-Decision Theory of Confusable-Name Electoral Manipulation"
   year: null
+- title: How Nigerians at Home and Abroad Rank Their Identities
+  year: null
+  coauthors:
+  - Ana P. Cañedo
+  - Thomas Soehl
+on_hold:
 - title: Eliciting a Risk Aversion Distribution
   year: null
 - title: How do politicians think about their competitiveness?
@@ -1687,10 +1728,10 @@ under_review:
   - Calvin Garner
   - Matej Jungwirth
   status: Under Review
-- title: 'The underpinnings of demand for EU integration: Evidence from Montenegro'
+- title: The Sources and Limits of European Influence on Public Opinion in EU Candidate Countries
   coauthors:
   - David Dubé
-  status: Under Review
+  status: Conditionally accepted, Journal of Experimental Political Science
 - title: 'Misclassified: Security Concerns and Misleading Bureaucratic Responsiveness'
   coauthors:
   - Daniel Berliner

@@ -159,6 +159,14 @@ sections:
     - cv:include
     - cv:section/editor-reviewed
   working-paper:
+  - match_citekey: cook_ReproducibilityRobustness_a
+    latex_title: 'Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles'
+    proposed_tags:
+    - cv:include
+    - cv:section/working-paper
+    match_zotero_title: 'Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles'
+    match_score: 100
+    author_count: 487
   - match_citekey: erlich_WhatCorruption_2025a
     latex_title: What Corruption is Most Harmful? Unbundling Citizen Perceptions
     proposed_tags:

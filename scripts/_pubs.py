@@ -57,9 +57,16 @@ def load_proposal(path: Path | None = None) -> dict:
 # ---------- field extraction (mirrors build-cv.py) ----------
 
 def fmt_authors(author_list, drop_last_name: str = "erlich") -> list:
-    """Coauthor names with Aaron dropped. Returns a list; callers join it."""
+    """Coauthor names with Aaron dropped. Returns a list; callers join it.
+    A creator named "others" (the truncated-list marker) becomes a final
+    "et al." element."""
     names = []
+    et_al = False
     for a in author_list or []:
+        marker = (a.get("literal") or a.get("family") or "").strip().lower().rstrip(".")
+        if not (a.get("given") or "").strip() and marker in ("others", "et al"):
+            et_al = True
+            continue
         fam = (a.get("family") or "").strip()
         giv = (a.get("given") or "").strip()
         # Zotero sometimes stores a name in ONE field ("Erlich, Aaron") instead
@@ -73,6 +80,8 @@ def fmt_authors(author_list, drop_last_name: str = "erlich") -> list:
             names.append(f"{giv} {fam}")
         elif fam:
             names.append(fam)
+    if et_al and names:
+        names.append("et al.")
     return names
 
 

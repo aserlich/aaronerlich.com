@@ -1,0 +1,91 @@
+% resume-style.tex — layout for the short documents built by scripts/build-resume.py
+% (the professional résumé, the short CV, and any private variants).
+%
+% House style from the compile-latex skill: Futura headings, Avenir Next body,
+% one Bauhaus-red accent (section ticks and the masthead rule), near-black ink.
+% XeLaTeX only (system fonts via fontspec). All fonts ship with macOS.
+%
+% The generated document defines \resumename, \resumedoclabel and \resumedate
+% before \input-ing this file.
+
+\usepackage[letterpaper,top=1.45cm,bottom=1.6cm,left=1.85cm,right=1.85cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Avenir Next}[Ligatures=TeX]
+\newfontfamily\headfont{Futura}[Ligatures=TeX]
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+            pdfcreator={build-resume.py}]{hyperref}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{C1272D}
+\definecolor{rule}{HTML}{D8D8D8}
+\definecolor{muted}{HTML}{5C5C5C}
+\color{ink}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\raggedright
+\frenchspacing
+\AtBeginDocument{\fontsize{9.6}{12}\selectfont}
+
+\newcommand{\spaced}[1]{{\addfontfeature{LetterSpace=12.0}\MakeUppercase{#1}}}
+
+% ---- masthead -------------------------------------------------------------
+% \masthead{Name}{headline}{contact line}
+\newcommand{\masthead}[3]{%
+  {\headfont\bfseries\fontsize{21}{23}\selectfont\spaced{#1}}\par
+  \vspace{3pt}
+  {\fontsize{10.4}{13}\selectfont #2}\par
+  \vspace{2pt}
+  {\fontsize{8.8}{11}\selectfont\color{muted} #3}\par
+  \vspace{5pt}
+  {\color{accent}\rule{\linewidth}{1.1pt}}\par
+  \vspace{1pt}}
+
+% ---- section headings: red square tick + letterspaced Futura caps ----------
+\titleformat{\section}
+  {\headfont\bfseries\fontsize{10}{12}\selectfont\color{ink}}
+  {}{0pt}
+  {\raisebox{0.6pt}{\textcolor{accent}{\rule{5.5pt}{5.5pt}}}\hspace{7pt}\spaced}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+
+% ---- experience entries ---------------------------------------------------
+% \org{Organisation}{location}
+\newcommand{\org}[2]{%
+  \vspace{3pt}{\bfseries #1}\ifx\relax#2\relax\else\textcolor{muted}{\,\,·\,\,#2}\fi\par}
+% \role{Role title}{dates}
+\newcommand{\role}[2]{%
+  {\itshape #1}\hfill{\color{muted}\fontsize{8.8}{11}\selectfont #2}\par}
+
+% ---- lists ----------------------------------------------------------------
+\setlist[itemize]{leftmargin=1.15em,topsep=1.5pt,itemsep=1.2pt,parsep=0pt,
+  label=\textcolor{accent}{\scriptsize\textbullet}}
+% publication / report lists: hanging indent, no bullets
+\newenvironment{hanglist}
+  {\begin{list}{}{\setlength{\leftmargin}{1.15em}\setlength{\itemindent}{-1.15em}%
+     \setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}%
+     \setlength{\topsep}{1.5pt}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}}
+  {\end{list}}
+
+% ---- two-column label/value rows (skills, funding) ------------------------
+\newcommand{\kvrow}[2]{\textbf{#1} & #2 \\[1.6pt]}
+\newenvironment{kvtable}[1][7.2em]
+  {\par\vspace{1.5pt}\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{#1}@{\hspace{0.9em}}>{\raggedright\arraybackslash}X@{}}}
+  {\endtabularx\par}
+
+\newcommand{\note}[1]{{\color{muted}\fontsize{8.8}{11}\selectfont #1}}
+
+% ---- running footer -------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\note{\resumename\,\,·\,\,\resumedoclabel\,\,·\,\,\resumedate}}
+\fancyfoot[R]{\note{\thepage\,/\,\pageref*{LastPage}}}
+\setlength{\footskip}{18pt}

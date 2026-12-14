@@ -1,0 +1,198 @@
+# resume.yml — the short documents beside the full CV, built by
+# scripts/build-resume.py into files/ (and so onto the website).
+#
+#   professional  -> files/Erlich_Resume.pdf   2-page professional résumé
+#   short_cv      -> files/Erlich_ShortCV.pdf  2-page abridged academic CV
+#
+# FACTS COME FROM cv.yml, lab.yml AND ZOTERO. This file holds only what a
+# résumé adds: headlines, profile bullets, rewritten experience bullets, and
+# which cv.yml items each variant selects (by a case-insensitive substring of
+# the title / role / org; a substring that matches zero or several items stops
+# the build). Prose may use {placeholders} filled at build time — n_peer_reviewed,
+# n_phd, n_ma, n_ma_supervised, n_undergrad, n_lab_current, n_lab_alumni,
+# years_experience, n_countries, languages — plus *italic*, **bold**, [text](url).
+#
+# THIS REPO IS PUBLIC. Audience-specific variants (international development,
+# …) live in _private/resume/*.yml, which is gitignored and uses this schema.
+#
+# English only.
+
+contact:
+  location: Montréal, Canada
+  phone: true            # office phone from cv.yml contact
+  linkedin: linkedin.com/in/aaron-erlich-4435312
+
+# ---------------------------------------------------------------------------
+# Experience library. Variants list these by id and may override any key.
+# Role dates, titles and locations come from cv.yml unless overridden here.
+# ---------------------------------------------------------------------------
+experience:
+  mcgill:
+    cv_appointment: McGill
+    org: McGill University, Department of Political Science
+    bullets:
+      - Lead the DemoTIP Lab ({n_lab_current} current graduate and undergraduate researchers, {n_lab_alumni} alumni), which runs survey and field experiments and machine-learning text analysis on information, corruption and democratic participation.
+      - Published {n_peer_reviewed} peer-reviewed articles, including in the *American Political Science Review*, *American Journal of Political Science*, *Journal of Politics*, *World Politics* and *World Development*.
+      - Teach quantitative methods, causal inference and the politics of misinformation; founded McGill's R, Math and Replicable Summer Workshops, now run by the Computational and Data Systems Initiative.
+      - Mentored {n_phd} doctoral students and supervised or co-supervised {n_ma_supervised} master's students, now working in universities, the federal public service and data science firms.
+
+  ndi:
+    org: National Democratic Institute (NDI)
+    roles:
+      - cv_experience: Consultant
+        bullets:
+          - Designed and oversaw several million dollars of public opinion and focus group research for NDI country programs, and wrote the analytic reports.
+      - cv_experience: Senior Program Officer
+        bullets:
+          - Ran NDI's USAID-funded program that produced the first polling-station-level digitized maps in Africa.
+          - Initiated and oversaw a Norwegian-funded qualitative and quantitative research program on Kenyan citizens' attitudes toward the electoral process.
+
+  crrc:
+    org: Caucasus Research Resource Centers (CRRC), Eurasia Foundation
+    where: Armenia, Azerbaijan, Georgia
+    roles:
+      - cv_experience: CRRC Deputy Director
+        title: Deputy Director for Projects
+        bullets:
+          - Directed assessments and evaluations, including a USAID-funded migration assessment in Armenia and a multiyear assessment of the Millennium Challenge Corporation's economic development work in Georgia.
+          - Coordinated the CRRC Data Initiative, the largest cross-border survey in the Caucasus, and the centres' survey and focus group work, from questionnaire and focus group guide development and translation to expert meetings and reports.
+          - Ran a $600,000 election-related research program in partnership with NDI.
+
+# ---------------------------------------------------------------------------
+# Public variants
+# ---------------------------------------------------------------------------
+variants:
+
+  professional:
+    output: files/Erlich_Resume.pdf
+    doc_label: Résumé
+    max_pages: 2
+    headline: Political Science · Survey Methodology · Computational Social Science
+    sections:
+      - title: Profile
+        type: bullets
+        items:
+          - "{years_experience} years designing, fielding and analysing public opinion research (national surveys, focus groups, and survey and field experiments) in the South Caucasus, East Africa, South Asia, Latin America, Ukraine and the Western Balkans."
+          - "Expert on misinformation: experimental research on pro-Kremlin disinformation in Ukraine, testimony to the Senate of Canada (2024), and faculty research affiliate at NYU's Center for Social Media, AI, and Politics."
+          - "Leads a McGill research lab that pairs survey research with computational text analysis, and has trained students who now work in government, universities and data science."
+
+      - title: Professional Experience
+        type: experience
+        items: [mcgill, ndi, crrc]
+
+      - title: Policy and Applied Work
+        blocks:
+          - type: testimony
+            lead: "Senate testimony:"
+          - type: election_observation
+          - type: evaluations
+            bullets: true
+            select:
+              - Corruption Perceptions in Armenia
+              - Workplace, Labor Rights
+              - Final Evaluation of OSI
+              - "Labor Migration in Armenia"
+
+      - title: Research Funding
+        type: funding
+        notes: false
+        select:
+          - Digital Tools for Democracy
+          - Consortium on Analytics
+          - International experts and anti-corruption
+          - Nigerians Abroad
+          - Studying Government Accountability
+          - Discrétion ou capacité
+
+      - title: Skills
+        type: skills
+        rows:
+          - label: Methods
+            text: Survey and questionnaire design, sampling (including social-media-recruited samples), focus groups, survey and field experiments, program evaluation, causal inference, text-as-data and machine learning
+          - label: Tools
+            text: R, Python, Stata, SPSS, CSPro, QGIS and ArcGIS, LaTeX, Unix shell
+          - label: Languages
+            text: Spanish, French, Georgian, German, Russian
+
+      - title: Selected Publications
+        type: publications
+        citekeys:
+          - erlich_CanNormbased_2026
+          - erlich_HowLanguage_2025
+          - erlich_WhatCorruption_2025
+          - erlich_TwoImplications_2025
+          - erlich_UsingCommunications_2024
+          - erlich_DoesAnalyticThinking_2023
+        count_line: "{n_peer_reviewed} peer-reviewed articles in all. Full CV: [aaronerlich.com/cv](https://aaronerlich.com/cv.html)"
+
+      - title: Education
+        type: education
+        exclude: [Certificate]
+
+  short_cv:
+    output: files/Erlich_ShortCV.pdf
+    doc_label: Short CV
+    max_pages: 2
+    headline: Associate Professor of Political Science, McGill University
+    sections:
+      - title: Appointments
+        type: appointments
+        affiliations:
+          - Center for Social Media, AI, and Politics
+          - Centre for the Study of Democratic Citizenship
+          - Université de Montréal
+
+      - title: Education
+        type: education
+
+      - title: Professional Experience
+        type: experience
+        compact: true
+        items: [ndi, crrc]
+
+      - title: Selected Peer-Reviewed Publications
+        type: publications
+        citekeys:
+          - erlich_CanNormbased_2026
+          - erlich_HowLanguage_2025
+          - erlich_WhatCorruption_2025
+          - erlich_SelectiveBribery_2025
+          - palmer-rubin_AccountabilityTime_2025
+          - erlich_TwoImplications_2025
+          - erlich_UsingCommunications_2024
+          - erlich_ProKremlinDisinformationEffective_2023
+          - erlich_DoesAnalyticThinking_2023
+          - erlich_MultiLabelPrediction_2022
+          - berlinerPoliticalLogicGovernment2021
+          - berlinerCompetingTransparencyPolitical2015
+        count_line: "{n_peer_reviewed} peer-reviewed articles in all. Full CV: [aaronerlich.com/cv](https://aaronerlich.com/cv.html)"
+
+      - title: Selected Research Funding
+        type: funding
+        notes: false
+        select:
+          - Digital Tools for Democracy
+          - Consortium on Analytics
+          - International experts and anti-corruption
+          - Nigerians Abroad
+          - Studying Government Accountability
+          - Discrétion ou capacité
+          - Opinion Stability and Change
+
+      - title: Policy Engagement
+        blocks:
+          - type: testimony
+            lead: "Senate testimony:"
+          - type: election_observation
+
+      - title: Teaching at McGill
+        type: teaching
+
+      - title: Mentorship
+        type: bullets
+        items:
+          - "Director, DemoTIP Lab: {n_lab_current} current researchers, {n_lab_alumni} alumni ([aaronerlich.com/lab](https://aaronerlich.com/lab.html))."
+          - "{n_phd} doctoral students (committee member or co-supervisor), {n_ma} master's students and {n_undergrad} undergraduate thesis and independent-study students."
+
+      - title: Software
+        type: software

@@ -190,6 +190,11 @@ details.lab-details > *:not(summary) {
   line-height: 1.55;
 }
 
+/* Full CV + short CV + résumé buttons: keep a gap when they wrap on phones */
+.cv-toolbar .btn {
+  margin: 0 0.3rem 0.4rem 0;
+}
+
 /* Constrain CV content width on full-page layout to keep readable line length */
 body.cv-page #quarto-document-content,
 body.cv-page main.content {

@@ -9,7 +9,7 @@ format:
     section-divs: false
 ---
 
-<div class="cv-toolbar"><a href="files/Erlich_CV_en.pdf" class="btn btn-primary" data-i18n="labels.download_pdf">Download PDF</a> &nbsp; <em><span data-i18n="meta.last_updated">Last updated October 13, 2026</span></em></div>
+<div class="cv-toolbar"><a href="files/Erlich_CV_en.pdf" class="btn btn-primary" data-i18n="labels.download_pdf">Full CV (PDF)</a> <a href="files/Erlich_ShortCV.pdf" class="btn btn-outline-primary" data-i18n="labels.download_short_cv">Short CV (2 pp.)</a> <a href="files/Erlich_Resume.pdf" class="btn btn-outline-primary" data-i18n="labels.download_resume">Professional résumé (2 pp.)</a> &nbsp; <em><span data-i18n="meta.last_updated">Last updated December 14, 2026</span></em></div>
 <header class="cv-header">
 <h1>Aaron S. Erlich</h1>
 <table class="cv-contact-table">
@@ -38,7 +38,7 @@ format:
 <ul class="cv-affil-list">
 <li><span data-i18n="affiliations.0.role">Member</span>, <a href="https://csdc-cecd.ca/"><span data-i18n="institutions.centre_for_the_study_of_democratic_citizenship.combined">Centre for the Study of Democratic Citizenship (CSDC)</span></a>, 2017–</li>
 <li><span data-i18n="affiliations.1.role">Member</span>, <a href="https://www.mcgill.ca/popcentre/">Centre on Population Dynamics — McGill</a>, 2019–</li>
-<li><span data-i18n="affiliations.2.role">Faculty Research Affiliate</span>, <a href="https://csmapnyu.org/">Center for Social Media and Politics (CsMaP), NYU</a>, 2023–</li>
+<li><span data-i18n="affiliations.2.role">Faculty Research Affiliate</span>, <a href="https://csmapnyu.org/">Center for Social Media, AI, and Politics (CSMaP), NYU</a>, 2023–</li>
 <li><span data-i18n="affiliations.3.role">Member</span>, Centre for Social and Cultural Data Science (CSCDS), 2016–2020</li>
 <li><span data-i18n="affiliations.4.role">Visiting Professor</span>, <span data-i18n="institutions.universit_de_montr_al">Université de Montréal</span>, 2024–25</li>
 </ul>
@@ -331,7 +331,7 @@ format:
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;A 'mega study' of approaches for sharing accurate news in the face of government repression.&rdquo;</span> (with Julia Minson, Jordan Gans-Morse, and Christopher Higgins) <em class="cv-pub-status">Under Review</em></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;War Fatigue?.&rdquo;</span> (with Rafael Campos-Gottardo) <em class="cv-pub-status">Under Review</em></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Border proximity and preferences for conflict resolution in Eastern Ukraine.&rdquo;</span> (with Calvin Garner and Matej Jungwirth) <em class="cv-pub-status">Under Review</em></li>
-<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;The underpinnings of demand for EU integration: Evidence from Montenegro.&rdquo;</span> (with David Dubé) <em class="cv-pub-status">Under Review</em></li>
+<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;The Sources and Limits of European Influence on Public Opinion in EU Candidate Countries.&rdquo;</span> (with David Dubé) <em class="cv-pub-status">Conditionally accepted, Journal of Experimental Political Science</em></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Misclassified: Security Concerns and Misleading Bureaucratic Responsiveness.&rdquo;</span> (with Daniel Berliner, James Korman, and Brian Palmer-Rubin) <em class="cv-pub-status">Under Review</em></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Replicating Backfire Effects in Anti-Corruption Messaging: A Comment on Cheeseman and Peiffer (2022).&rdquo;</span> (with Olivier Bergeron-Boutin, Costin Ciobanu, and Guila Cohen) <em class="cv-pub-status">Under Review</em></li>
 </ol>
@@ -456,6 +456,11 @@ format:
 </ul>
 <h2><span data-i18n="section_headers.working_papers">Published Working Papers</span></h2>
 <ul class="cv-pub-list cv-pub-list--dash">
+<li class="cv-pub" id="pub-cook_ReproducibilityRobustness_a">
+<span class="cv-pub-title">&ldquo;Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles.&rdquo;</span>
+ <span class="cv-pub-year">2026.</span>
+ <span class="cv-pub-coauthors">(<span data-i18n="labels.with">with</span> Nikolai Cook, Derek Mikola, Juan P. Aparicio, Lenka Fiala, Ghina Abdul Baki, Abel Brodeur, et al.; <span data-i18n="labels.n_authors" data-i18n-n="487">487 authors</span>)</span>
+</li>
 <li class="cv-pub" id="pub-erlich_WhatCorruption_2025a">
 <a class="cv-pub-title" href="https://www.ipr.northwestern.edu/documents/working-papers/2025/wp-25-02.pdf">&ldquo;What Corruption is Most Harmful? Unbundling Citizen Perceptions.&rdquo;</a>
  <span class="cv-pub-year">2025.</span>
@@ -486,12 +491,13 @@ format:
 </ul>
 <h2><span data-i18n="section_headers.in_prep">Manuscripts in Preparation</span></h2>
 <ul class="cv-pub-list cv-pub-list--dash">
-<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Face-to-face: Average Dosage Response Functions for Measuring Survey Response Pattern Variation.&rdquo;</span></li>
-<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Civic Engagement in Rebuilding Ukraine: Observational and Experimental Evidence.&rdquo;</span></li>
+<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Face-to-face: Average Dosage Response Functions for Measuring Survey Response Pattern Variation.&rdquo;</span> (with Lawrence Plastina)</li>
+<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Civic Engagement in Rebuilding Ukraine: Observational and Experimental Evidence.&rdquo;</span> (with Dietlind Stolle and Rafael Campos-Gottardo)</li>
+<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Clones: A Sponsor's-Decision Theory of Confusable-Name Electoral Manipulation.&rdquo;</span></li>
+<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;How Nigerians at Home and Abroad Rank Their Identities.&rdquo;</span> (with Ana P. Cañedo and Thomas Soehl)</li>
 </ul>
 <h2><span data-i18n="section_headers.on_hold">On Hold</span></h2>
 <ul class="cv-pub-list cv-pub-list--dash">
-<li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Machine Learning Kenyan Elections.&rdquo;</span></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Eliciting a Risk Aversion Distribution.&rdquo;</span></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;How do politicians think about their competitiveness?.&rdquo;</span></li>
 <li class="cv-pub"><span class="cv-pub-title-plain">&ldquo;Petitioning Elections.&rdquo;</span></li>
@@ -522,7 +528,7 @@ format:
 <p><a href="https://CRAN.R-project.org/package=mapcan"><code>mapcan</code></a>: <span data-i18n="software.0.description">A variety of functions that make it easy to plot standard choropleth Canadian maps as well as choropleth alternatives in ggplot2.</span> (<span data-i18n="labels.with">with</span> Andrew McCormack)</p>
 <h2><span data-i18n="section_headers.professional_evaluations">Professional Evaluations and Reports</span></h2>
 <ul class="cv-pub-list cv-pub-list--dash">
-<li class="cv-pub"><span data-i18n="professional_evaluations.0.title">Corruption Perceptions in Armenia: Implications for Anti-Corruption Messaging</span> (<span data-i18n="labels.with">with</span> Jordan Gans-Morse, Arne Holverscheid, Simeon Nichter). <span data-i18n="professional_evaluations.0.submitted_to">USAID Armenia Integrity Project</span>.</li>
+<li class="cv-pub"><span data-i18n="professional_evaluations.0.title">Corruption Perceptions in Armenia: Implications for Anti-Corruption Messaging</span> (<span data-i18n="labels.with">with</span> Jordan Gans-Morse, Arne Holverscheid, Simeon Nichter). <span data-i18n="professional_evaluations.0.submitted_to">USAID Armenia Integrity Project</span>, 2024.</li>
 <li class="cv-pub"><span data-i18n="professional_evaluations.1.title">Workplace, Labor Rights and Outcomes</span> (<span data-i18n="labels.with">with</span> Margaret Levi, Dan Berliner, Jennifer Noveck). <span data-i18n="professional_evaluations.1.submitted_to">World Bank</span>, 2012.</li>
 <li class="cv-pub"><span data-i18n="professional_evaluations.2.title">Final Evaluation of OSI's Central Eurasia Project's Labor Migration Program</span>. <span data-i18n="professional_evaluations.2.submitted_to">OSI: New York</span>, January 2011.</li>
 <li class="cv-pub"><span data-i18n="professional_evaluations.3.title">Challenges Facing Effective Governance in Georgia</span>, 2010.</li>
@@ -606,6 +612,7 @@ format:
 <tr><td>TBD</td><td>Luis Alvarez</td><td>Supervisor</td><td></td></tr>
 <tr><td>TBD</td><td>Aiden McIlvaney</td><td>Supervisor, Lab Manager</td><td></td></tr>
 <tr><td>TBD</td><td>Gavriil Fakih</td><td>Supervisor</td><td></td></tr>
+<tr><td>TBD</td><td>Kassandra Gervasi</td><td>Supervisor</td><td></td></tr>
 </tbody></table>
 <p><strong>Undergraduate</strong> (year of graduation)</p>
 <table><thead><tr><th>Year</th><th>Name</th><th>Roles</th></tr></thead><tbody>
@@ -619,7 +626,7 @@ format:
 <div class="cv-block">
 <div class="cv-block-institution"><strong>National Democratic Institute of International Affairs (NDI)</strong>, Kenya, Nepal, Ukraine, Montenegro</div><p><em>Consultant</em> &mdash; 2010-2024</p>
 <ul>
-<li>Provided strategic design and implementation consultancy for over one million dollars of applied political public opinion and focus group work. Wrote analytic reports.</li>
+<li>Provided strategic design and implementation consultancy for several million dollars of applied political public opinion and focus group work. Wrote analytic reports.</li>
 </ul>
 </div>
 <div class="cv-block">

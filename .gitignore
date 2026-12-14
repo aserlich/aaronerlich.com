@@ -25,3 +25,7 @@ secret*
 
 # OpenAlex response cache for the link audit (regenerate with --refresh)
 /_generated/oa-cache.json
+
+# Private, audience-specific résumé variants and their PDFs (build-resume.py).
+# This repo is public; these must never reach GitHub or docs/.
+/_private/

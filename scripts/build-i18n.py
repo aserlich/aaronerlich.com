@@ -155,6 +155,9 @@ JS_TOGGLE = r"""
       var entry = i18n[key];
       if (!entry) continue;
       var text = entry[lang] || entry.en || "";
+      // data-i18n-n fills a {n} placeholder (e.g. labels.n_authors: "{n} authors")
+      var n = el.getAttribute("data-i18n-n");
+      if (text && n !== null) text = text.replace("{n}", n);
       if (text) el.textContent = text;
     }
     // HTML variant (innerHTML — allows <em>, <strong>, etc. from trusted YAML)
