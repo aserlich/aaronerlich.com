@@ -21,6 +21,10 @@ python3 scripts/build-cv-latex.py
 # quarto render then copies it to docs/files/
 python3 scripts/build-cv-pdf.py
 
+# Build the 2-page short CV + professional résumé (files/) and any private
+# variants (_private/resume/, gitignored) from _data/resume.yml
+python3 scripts/build-resume.py            # --list, --only intl_dev, --public-only
+
 # Rebuild the lab page from _data/lab.yml
 python3 scripts/build-lab.py
 
@@ -157,6 +161,16 @@ The PDF is built from the same `cv.yml` + Zotero data as the web CV. **Nothing i
 - The build reports ~36 recoverable LaTeX errors from res.cls and publication hrefs; that is the baseline. A *change* in the count is the signal.
 - Presentations take an optional `coauthors` list. The web shows every mentee placement; the PDF shows one only when the entry has `academic_placement: true` (PhD to an academic job, MA to a PhD program; the checkbox in the admin app), plus a "see lab page for others and placements" note. MA to industry and PhD to government placements stay web-only.
 - Service roles in the admin app are entered **one per line**, because roles contain commas ("APSA Chair, Discussant").
+
+## The short CV, the professional résumé, and private variants
+
+`scripts/build-resume.py` builds 2-page documents from the same `cv.yml` + `lab.yml` + Zotero data, in the house style (`_templates/resume-style.tex`: Futura/Avenir Next, Bauhaus red). English only.
+
+- **Public** variants are defined in `_data/resume.yml` and write into `files/`: `short_cv` → `Erlich_ShortCV.pdf` and `professional` → `Erlich_Resume.pdf`. `build-cv.py` reads their output paths to put the "Short CV" and "Professional résumé" buttons next to "Full CV (PDF)" (`labels.download_short_cv` / `download_resume`).
+- **Private** variants live in `_private/resume/*.yml`, which is **gitignored** (the repo is public), use the same schema, and write their PDFs into `_private/resume/`. The script refuses to write a private variant under `files/` or `docs/`. What each private variant is for is listed in `_private/resume/README.md`, not here, because this file is public. Build one with `python3 scripts/build-resume.py --only <name>`. A variant can `extends: <variant>` to copy another and override only some keys (e.g. `contact: {email: …, phone: …}`), so it follows later edits to the original. To add a section to an inherited variant without copying its whole `sections` list, use `insert_sections: [{after: <section title>, section: {...}}]` (a title that matches nothing stops the build); `replace_sections: {<title>: {...} | null}` swaps or drops one inherited section. Keep personal contact details in `_private/` only.
+- **Facts vs framing.** Dates, amounts, titles and coauthors come from `cv.yml`/Zotero. `resume.yml` holds only headlines, profile bullets, rewritten experience bullets, and which items each variant selects (by substring; a substring matching zero or several items stops the build). Counts are `{placeholders}` (`{n_peer_reviewed}`, `{n_phd}`, `{n_lab_current}` …; see `facts()`), so they never go stale.
+- The script reports the page count and warns past `max_pages`. Trim the YAML, don't shrink the template.
+- The admin app's Rebuild runs `build-resume.py --public-only` after the PDF CV.
 
 ## Lab ↔ CV mentorship sync
 

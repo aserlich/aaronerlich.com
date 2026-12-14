@@ -457,8 +457,9 @@ format:
 <h2><span data-i18n="section_headers.working_papers">Published Working Papers</span></h2>
 <ul class="cv-pub-list cv-pub-list--dash">
 <li class="cv-pub" id="pub-cook_ReproducibilityRobustness_a">
-<span class="cv-pub-title">&ldquo;Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles.&rdquo;</span>
+<a class="cv-pub-title" href="https://www.econstor.eu/bitstream/10419/345384/1/I4R-DP364.pdf">&ldquo;Reproducibility, Robustness, and Randomization: Evidence from 274 Social Science Articles.&rdquo;</a>
  <span class="cv-pub-year">2026.</span>
+ <em class="cv-pub-venue">I4R Discussion Paper Series</em>
  <span class="cv-pub-coauthors">(<span data-i18n="labels.with">with</span> Nikolai Cook, Derek Mikola, Juan P. Aparicio, Lenka Fiala, Ghina Abdul Baki, Abel Brodeur, et al.; <span data-i18n="labels.n_authors" data-i18n-n="487">487 authors</span>)</span>
 </li>
 <li class="cv-pub" id="pub-erlich_WhatCorruption_2025a">
